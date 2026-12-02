@@ -1,0 +1,146 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidReservation(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.confirmationCode is string && data.confirmationCode.size() >= 4 && data.confirmationCode.size() <= 24 &&
+             data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 7 && data.phoneNumber.size() <= 20 &&
+             data.guestCount is int && data.guestCount >= 1 && data.guestCount <= 20 &&
+             data.preferredDate is string && data.preferredDate.size() >= 6 && data.preferredDate.size() <= 30 &&
+             data.preferredTime is string && data.preferredTime.size() >= 4 && data.preferredTime.size() <= 20 &&
+             (!('specialRequests' in data) || data.specialRequests == null || (data.specialRequests is string && data.specialRequests.size() <= 300)) &&
+             (data.status == 'CONFIRMED' || data.status == 'CANCELLED') &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidContactInquiry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.referenceCode is string && data.referenceCode.size() >= 4 && data.referenceCode.size() <= 24 &&
+             data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 80 &&
+             data.senderEmail is string && data.senderEmail.size() >= 5 && data.senderEmail.size() <= 120 &&
+             (!('senderPhone' in data) || data.senderPhone == null || (data.senderPhone is string && data.senderPhone.size() >= 7 && data.senderPhone.size() <= 20)) &&
+             data.message is string && data.message.size() >= 10 && data.message.size() <= 600 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // User-scoped table reservations (PII strictly isolated per authenticated user)
+    match /users/{userId}/reservations/{reservationId} {
+      allow get: if isOwner(userId) && isValidId(reservationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(reservationId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'CONFIRMED' &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'confirmationCode',
+                         'customerName',
+                         'phoneNumber',
+                         'guestCount',
+                         'preferredDate',
+                         'preferredTime',
+                         'status',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'confirmationCode',
+                         'customerName',
+                         'phoneNumber',
+                         'guestCount',
+                         'preferredDate',
+                         'preferredTime',
+                         'specialRequests',
+                         'status',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidReservation(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(reservationId) &&
+                       isValidReservation(incoming()) &&
+                       existing().status != 'CANCELLED' &&
+                       incoming().userId == existing().userId &&
+                       incoming().confirmationCode == existing().confirmationCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Cancel reservation (terminal state transition)
+                         (incoming().status == 'CANCELLED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                         // Action: Modify booking schedule or special requests while active
+                         (incoming().status == existing().status &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'preferredDate',
+                            'preferredTime',
+                            'guestCount',
+                            'specialRequests',
+                            'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(reservationId);
+    }
+
+    // User-scoped guest contact inquiries (PII strictly isolated, append-only)
+    match /users/{userId}/inquiries/{inquiryId} {
+      allow get: if isOwner(userId) && isValidId(inquiryId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(inquiryId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'referenceCode',
+                         'senderName',
+                         'senderEmail',
+                         'message',
+                         'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'referenceCode',
+                         'senderName',
+                         'senderEmail',
+                         'senderPhone',
+                         'message',
+                         'createdAt'
+                       ]) &&
+                       isValidContactInquiry(incoming());
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(inquiryId);
+    }
+  }
+}

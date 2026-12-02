@@ -1,0 +1,209 @@
+<resources>
+    <string name="app_name">Jeeteshwar Cafe</string>
+    <string name="cafe_tagline">Taste That Makes You Smile</string>
+    <string name="cafe_sub_tagline">Good Coffee • Friends • Good Vibes • Great Times</string>
+    <string name="hero_badge_open">BILLING DESK LIVE</string>
+    <string name="cd_cafe_logo">Jeeteshwar Cafe luxury gold brand logo</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_order_desk">Billing</string>
+    <string name="nav_tables">Tables</string>
+    <string name="nav_kitchen">Kitchen</string>
+    <string name="nav_operations">Inventory</string>
+    <string name="nav_bill_history">Reports</string>
+    <string name="nav_menu_settings">Settings</string>
+    <string name="btn_logout">Sign Out</string>
+    <string name="cd_logout">Sign out of current session</string>
+    <string name="cd_remove_line_item">Remove item from bill</string>
+    <string name="dialog_clear_cart_title">Clear current order?</string>
+    <string name="dialog_clear_cart_message">All selected items, discounts, and guest details in this order will be removed.</string>
+    <string name="dialog_logout_title">Sign out of POS?</string>
+    <string name="dialog_logout_message">You will return to the staff sign-in screen. Saved bills and kitchen orders remain safe.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm_clear">Clear Order</string>
+
+    <!-- Login & First-Run Setup -->
+    <string name="auth_setup_title">Set Up Cafe Accounts</string>
+    <string name="auth_setup_subtitle">Create your encrypted Admin login (and optional Staff login) to protect billing, payments, and menu settings.</string>
+    <string name="auth_login_title">Staff &amp; Admin Sign In</string>
+    <string name="auth_login_subtitle">Select your role and enter credentials to access the billing desk.</string>
+    <string name="label_admin_username">Admin Username</string>
+    <string name="label_admin_password">Admin Password (min 6 chars)</string>
+    <string name="label_staff_username_opt">Staff Username (Optional)</string>
+    <string name="label_staff_password_opt">Staff Password (Optional)</string>
+    <string name="label_username">Username</string>
+    <string name="label_password">Password</string>
+    <string name="btn_create_accounts">Save Accounts &amp; Enter</string>
+    <string name="btn_sign_in">Sign In</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+
+    <!-- Hero & Splash Video Controls -->
+    <string name="cd_toggle_video_play">Toggle hero video playback</string>
+    <string name="cd_toggle_video_mute">Toggle hero video sound</string>
+    <string name="cd_hero_poster">Jeeteshwar Cafe storefront and warm interior</string>
+    <string name="btn_skip_intro">Skip</string>
+    <string name="cd_skip_intro">Skip opening animation</string>
+    <string name="cd_splash_video_mute">Toggle intro sound</string>
+
+    <!-- Menu & Filters -->
+    <string name="search_menu_placeholder">Search Paneer, Biryani, Chicken, Noodles…</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="filter_veg_only">Veg Only</string>
+    <string name="filter_food_all">All</string>
+    <string name="filter_food_veg">VEG</string>
+    <string name="filter_food_non_veg">NON-VEG</string>
+    <string name="category_all">All Menu</string>
+    <string name="badge_signature">Signature</string>
+    <string name="badge_bestseller">Bestseller</string>
+    <string name="badge_new_arrival">New</string>
+    <string name="badge_unavailable">Unavailable</string>
+    <string name="badge_sold_out">Sold Out</string>
+    <string name="status_available">Available</string>
+    <string name="btn_add_item">Add</string>
+    <string name="btn_customize">Customize</string>
+    <string name="btn_add_to_order">Add to Order</string>
+    <string name="cd_decrease_quantity">Decrease quantity</string>
+    <string name="cd_increase_quantity">Increase quantity</string>
+    <string name="empty_menu_title">No matching dishes found</string>
+    <string name="empty_menu_subtitle">Try clearing your search or switching back to the All food filter.</string>
+    <string name="btn_reset_filters">Reset Filters</string>
+
+    <!-- Live Bill Desk & Payment -->
+    <string name="bill_desk_title">Current Order Bill</string>
+    <string name="btn_clear_cart">Clear</string>
+    <string name="empty_bill_title">No items selected yet</string>
+    <string name="empty_bill_subtitle">Tap Add on menu items to start building a customer bill.</string>
+    <string name="label_customer_name">Customer Name (Optional)</string>
+    <string name="label_customer_mobile">Customer Mobile (10-digit Loyalty)</string>
+    <string name="placeholder_customer_name">Walk-in Guest</string>
+    <string name="order_type_dine_in">Dine-In</string>
+    <string name="order_type_takeaway">Takeaway</string>
+    <string name="label_select_table">Table</string>
+    <string name="label_promo_code">Promo Code</string>
+    <string name="placeholder_promo_code">WELCOME10, CAFE50, VIP15</string>
+    <string name="btn_apply_promo">Apply</string>
+    <string name="btn_remove_promo">Remove</string>
+    <string name="label_payment_collection">Payment Collection</string>
+    <string name="payment_mode_pay_now">Pay Now</string>
+    <string name="payment_mode_unpaid">Save Unpaid</string>
+    <string name="label_payment_reference">UPI / Card Ref (Optional)</string>
+    <string name="placeholder_payment_reference">e.g. UPI948201 / VISA-4242</string>
+    <string name="label_subtotal">Subtotal</string>
+    <string name="label_discount">Discount</string>
+    <string name="label_packaging_fee">Takeaway Packaging</string>
+    <string name="label_cgst">CGST</string>
+    <string name="label_sgst">SGST</string>
+    <string name="label_grand_total">Grand Total</string>
+    <string name="btn_generate_bill">Generate Customer Bill</string>
+    <string name="btn_review_bill">Review &amp; Bill</string>
+    <string name="cd_close_bill_sheet">Return to menu</string>
+
+    <!-- Thermal Receipt -->
+    <string name="receipt_dialog_title">Customer Bill</string>
+    <string name="receipt_col_item">ITEM</string>
+    <string name="receipt_col_qty">QTY</string>
+    <string name="receipt_col_amount">AMOUNT</string>
+    <string name="receipt_thank_you">Thank you for visiting! Come back soon.</string>
+    <string name="btn_share_receipt">Share Bill</string>
+    <string name="btn_new_order">New Bill</string>
+    <string name="btn_done">Done</string>
+    <string name="share_bill_chooser_title">Share Customer Bill</string>
+    <string name="label_settle_unpaid">Collect Payment Now</string>
+
+    <!-- Sales Dashboard & Bill History -->
+    <string name="history_title">Sales Dashboard &amp; Bills</string>
+    <string name="history_subtitle">Verified collected revenue, payment methods, and date-wise sales records</string>
+    <string name="kpi_collected_revenue">Collected (Paid)</string>
+    <string name="kpi_pending_dues">Unpaid Pending</string>
+    <string name="kpi_total_orders">Total Orders</string>
+    <string name="kpi_avg_bill">Avg Paid Bill</string>
+    <string name="section_payment_breakdown">Payment Method Breakdown</string>
+    <string name="section_date_wise_sales">Date-Wise Sales Records</string>
+    <string name="empty_history_title">No bills generated yet</string>
+    <string name="empty_history_subtitle">Bills you generate on the Order Desk will appear here with payment status and date-wise analytics.</string>
+    <string name="btn_view_receipt">Receipt</string>
+    <string name="btn_collect_payment">Collect Payment</string>
+
+    <!-- Admin Control Center -->
+    <string name="settings_title">Admin Control Center</string>
+    <string name="settings_subtitle">Manage menu items, categories, GST tax rules, and Staff login access</string>
+    <string name="section_cafe_billing_config">Cafe &amp; Tax Configuration</string>
+    <string name="label_cafe_name">Restaurant / Cafe Name</string>
+    <string name="label_gst_rate">GST Rate (%)</string>
+    <string name="label_takeaway_fee">Takeaway Packaging Fee (₹)</string>
+    <string name="label_auto_discount">Automatic Tiered Discounts</string>
+    <string name="desc_auto_discount" formatted="false">5% off orders ≥ ₹500 and 10% off orders ≥ ₹1,000</string>
+    <string name="btn_save_settings">Save Settings</string>
+
+    <string name="section_category_manager">Category Management</string>
+    <string name="label_new_category">New Category Name</string>
+    <string name="btn_add_category">Add Category</string>
+    <string name="cd_delete_category">Delete category</string>
+
+    <string name="section_add_custom_item">Add / Edit Menu Item</string>
+    <string name="label_dish_name">Dish / Beverage Name</string>
+    <string name="label_dish_description">Short Description</string>
+    <string name="label_dish_price">Price (₹)</string>
+    <string name="label_dish_category">Category</string>
+    <string name="label_food_type">Food Type (VEG / NON-VEG)</string>
+    <string name="label_dish_image">Dish Photo Style</string>
+    <string name="label_is_veg">Vegetarian Dish</string>
+    <string name="label_is_available">Available for Billing</string>
+    <string name="desc_is_available">Disable to temporarily mark dish out of stock</string>
+    <string name="label_is_signature">Mark as Cafe Signature</string>
+    <string name="label_is_bestseller">Mark as Bestseller</string>
+    <string name="label_is_new_arrival">Mark as New Arrival</string>
+    <string name="btn_add_to_menu">Add to Live Menu</string>
+    <string name="btn_update_menu_item">Update Menu Item</string>
+    <string name="btn_cancel_edit">Cancel Edit</string>
+    <string name="section_manage_menu_items">Existing Food Items</string>
+    <string name="cd_edit_dish">Edit menu item</string>
+    <string name="cd_delete_dish">Delete menu item</string>
+
+    <string name="section_staff_access">Staff Account Management</string>
+    <string name="btn_save_staff_account">Save Staff Credentials</string>
+    <string name="admin_restricted_title">Admin Access Required</string>
+    <string name="admin_restricted_subtitle">Only signed-in Administrators can modify menu items, categories, tax settings, or staff accounts.</string>
+    <string name="error_invalid_dish_name">Please enter a dish name.</string>
+    <string name="error_invalid_dish_price">Please enter a valid price between ₹1 and ₹50,000.</string>
+
+    <!-- Restaurant Website Experience -->
+    <string name="web_brand_title">JEETESHWAR CAFE</string>
+    <string name="web_hero_quote">\"Where Every Moment Tastes Special.\"</string>
+    <string name="web_hero_subtitle">Experience great food, delicious coffee and unforgettable moments.</string>
+    <string name="web_btn_explore_menu">Explore Menu</string>
+    <string name="web_btn_reserve_table">Reserve a Table</string>
+    <string name="web_nav_home">Home</string>
+    <string name="web_nav_about">About</string>
+    <string name="web_nav_menu">Menu</string>
+    <string name="web_nav_gallery">Gallery</string>
+    <string name="web_nav_contact">Contact</string>
+    <string name="web_nav_staff_pos">Staff POS</string>
+    <string name="web_nav_back_to_website">Restaurant Website</string>
+    <string name="web_about_eyebrow">OUR HOSPITALITY</string>
+    <string name="web_about_heading">Welcome to Jeeteshwar Cafe.</string>
+    <string name="web_about_body_1">Designed around warm timber interiors, soft ambient lighting, and comfortable dining spaces, Jeeteshwar Cafe brings together freshly prepared cuisine and handcrafted coffee in an unhurried setting.</string>
+    <string name="web_about_body_2">Whether you are stopping by for a quiet morning espresso, gathering with family over dinner, or sharing an evening on our lantern-lit terrace, our kitchen and floor team focus on warm, attentive hospitality at every table.</string>
+    <string name="web_menu_eyebrow">CURATED KITCHEN &amp; COFFEE BAR</string>
+    <string name="web_menu_heading">Our Menu</string>
+    <string name="web_menu_sample_notice">Sample menu placeholders — tap Edit on any dish to enter your actual menu names, descriptions, and prices.</string>
+    <string name="web_interior_eyebrow">ARCHITECTURE &amp; AMBIENCE</string>
+    <string name="web_interior_heading">Inside Jeeteshwar Cafe</string>
+    <string name="web_interior_subtitle">Warm wooden flooring, glowing Edison pendant lights, comfortable dining seating, and a greenery-framed outdoor patio built for lingering conversations.</string>
+    <string name="web_experiences_eyebrow">THE DINING EXPERIENCE</string>
+    <string name="web_experiences_heading">Special Experiences</string>
+    <string name="web_reservation_eyebrow">BOOK YOUR TABLE</string>
+    <string name="web_reservation_heading">Table Reservation</string>
+    <string name="web_reservation_subtitle">Reserve your dining table in advance. Sign in with Google to save and manage your bookings securely in the cloud.</string>
+    <string name="web_gallery_eyebrow">PHOTOGRAPHY</string>
+    <string name="web_gallery_heading">Photo Gallery</string>
+    <string name="web_contact_eyebrow">VISIT US</string>
+    <string name="web_contact_heading">Location &amp; Contact</string>
+    <string name="web_contact_edit_btn">Edit Business Details</string>
+    <string name="web_footer_copyright">© 2026 JEETESHWAR CAFE. All rights reserved.</string>
+    <string name="cd_open_nav_menu">Open navigation menu</string>
+    <string name="cd_close_dialog">Close</string>
+    <string name="cd_previous_photo">Previous photograph</string>
+    <string name="cd_next_photo">Next photograph</string>
+</resources>

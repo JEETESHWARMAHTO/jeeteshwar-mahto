@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "TableReservation": {
+      "title": "TableReservation",
+      "description": "A guest table reservation submitted through the Jeeteshwar Cafe website experience.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in guest who created the reservation."
+        },
+        "confirmationCode": {
+          "type": "string",
+          "description": "Short unique reservation confirmation code (e.g. JC-4821)."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Full name of the guest reserving the table (2-80 chars)."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Contact phone number for reservation confirmation (7-20 chars)."
+        },
+        "guestCount": {
+          "type": "integer",
+          "description": "Number of guests in the party (1-20)."
+        },
+        "preferredDate": {
+          "type": "string",
+          "description": "Preferred reservation date string (e.g. Sat, 28 Nov 2026)."
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "Preferred reservation time slot (e.g. 07:30 PM)."
+        },
+        "specialRequests": {
+          "type": "string",
+          "description": "Optional seating or dietary request note (up to 300 chars)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current lifecycle status of the reservation.",
+          "enum": ["CONFIRMED", "CANCELLED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "confirmationCode",
+        "customerName",
+        "phoneNumber",
+        "guestCount",
+        "preferredDate",
+        "preferredTime",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "A guest contact inquiry message submitted through the Jeeteshwar Cafe Contact section.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in guest who submitted the inquiry."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "Unique inquiry reference code (e.g. INQ-4102)."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Guest name (2-80 chars)."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "Validated guest email address (5-120 chars)."
+        },
+        "senderPhone": {
+          "type": "string",
+          "description": "Optional validated guest phone number (7-20 chars)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Inquiry message body (10-600 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() upon creation."
+        }
+      },
+      "required": [
+        "userId",
+        "referenceCode",
+        "senderName",
+        "senderEmail",
+        "message",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/reservations/{reservationId}": {
+      "schema": {
+        "$ref": "#/entities/TableReservation"
+      },
+      "description": "User-scoped private collection storing table reservations and guest contact PII strictly isolated to the owning signed-in user."
+    },
+    "/users/{userId}/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/ContactInquiry"
+      },
+      "description": "User-scoped private collection storing contact inquiries submitted by signed-in guests."
+    }
+  }
+}

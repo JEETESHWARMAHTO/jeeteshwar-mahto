@@ -1,0 +1,6 @@
+{
+  "name": "Jeeteshwar Cafe",
+  "description": "Adaptive restaurant and cafe billing system for Jeeteshwar Cafe with looping cafe hero video, categorized menu, quantity steppers, automated tiered discounts & GST, and itemized customer receipt generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
